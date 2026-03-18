@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUSS.io | Singapore AI Compliance Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Singapore Corporate Excellence (Deep Slate, TUSS Vibrant Orange, Professional Teal, and Soft Neutrals) -->
+    <!-- Application Structure Plan: 
+         1. 'Market Intelligence' - Сингапурын AI зах зээлийн нөхцөл байдал (AI Verify, IMDA).
+         2. 'Risk Assessment Deep Dive' - Зураг дээрх 5 модулийг Сингапурын стандартаар тайлбарлах.
+         3. 'Expansion Roadmap' - Ажиллах төлөвлөгөө (Legal, Tech, Market).
+         4. 'Readiness Checklist' - Бүрдүүлсэн байх ёстой зүйлс.
+         5. 'ROI Calculator' - Зардал болон цаг хугацааны хэмнэлтийн тооцоолуур.
+         Энэхүү бүтэц нь ТUSS.io-г зах зээлд нэвтрэхэд шаардлагатай бүх мэдээллийг нэг дор интерактив хэлбэрээр өгөх зорилготой. -->
+    <!-- Visualization & Content Choices:
+         - Line Chart: AI Compliance эрэлтийн таамаглал.
+         - Stacked Horizontal Bar: Manual vs TUSS.io ROI харьцуулалт.
+         - Interactive Accordion: Roadmap алхмууд.
+         - Multi-select Checklist: Бэлэн байдлын шалгах хуудас.
+         Confirming NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            height: 350px;
+        }
+
+        .tuss-orange { color: #f97316; }
+        .bg-tuss-orange { background-color: #f97316; }
+        .border-tuss-orange { border-color: #f97316; }
+
+        .sidebar-link.active {
+            background-color: #f1f5f9;
+            color: #f97316;
+            border-right: 4px solid #f97316;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-active { border-left: 4px solid #f97316; background-color: #fff7ed; }
+        
+        .custom-checkbox:checked {
+            background-color: #f97316;
+            border-color: #f97316;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Navigation Sidebar -->
+    <aside class="w-full md:w-72 bg-white border-r border-slate-200 flex-shrink-0 z-20">
+        <div class="p-8 border-b border-slate-100">
+            <div class="flex items-center gap-2 mb-2">
+                <div class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center font-bold text-white text-xs">T</div>
+                <h1 class="text-xl font-black tracking-tighter">TUSS<span class="tuss-orange">.io</span></h1>
+            </div>
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">SG Expansion Suite</p>
+        </div>
+        <nav class="p-4 flex flex-col gap-1">
+            <button onclick="showSection('market')" id="nav-market" class="sidebar-link active w-full text-left px-4 py-3 rounded-lg text-sm font-semibold transition-all flex items-center gap-3">
+                <span>🌏</span> Зах зээлийн тойм
+            </button>
+            <button onclick="showSection('modules')" id="nav-modules" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-semibold transition-all flex items-center gap-3">
+                <span>🛡️</span> Эрсдэлийн Модулиуд
+            </button>
+            <button onclick="showSection('roadmap')" id="nav-roadmap" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-semibold transition-all flex items-center gap-3">
+                <span>🗺️</span> Ажиллах төлөвлөгөө
+            </button>
+            <button onclick="showSection('readiness')" id="nav-readiness" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-semibold transition-all flex items-center gap-3">
+                <span>✅</span> Бэлэн байдал
+            </button>
+            <button onclick="showSection('roi')" id="nav-roi" class="sidebar-link w-full text-left px-4 py-3 rounded-lg text-sm font-semibold transition-all flex items-center gap-3">
+                <span>📈</span> ROI Тооцоолуур
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-12 overflow-y-auto">
+
+        <!-- SECTION: Market Overview -->
+        <section id="content-market" class="fade-in space-y-10">
+            <div class="max-w-4xl">
+                <h2 class="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Сингапурын AI Compliance <br><span class="tuss-orange">Зах зээлийн нөхцөл байдал</span></h2>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Сингапур бол Зүүн Өмнөд Азийн технологийн зангилаа төдийгүй AI засаглалын чиглэлээр дэлхийд тэргүүлэгч. IMDA болон PDPC-ээс гаргасан <strong>Model AI Governance Framework</strong> нь компаниудад AI-ийг "Хариуцлагатай" ашиглахыг үүрэг болгож байна.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                    <h3 class="text-xl font-bold mb-6">Зах зээлийн гол драйверууд</h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <span class="text-2xl">⚖️</span>
+                            <div>
+                                <h4 class="font-bold text-sm">Хууль эрх зүйн шахалт</h4>
+                                <p class="text-xs text-slate-500 mt-1">PDPA-ийн шинэчлэл нь AI-д ашиглаж буй өгөгдлийн хариуцлагыг нэмэгдүүлсэн.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <span class="text-2xl">🛠️</span>
+                            <div>
+                                <h4 class="font-bold text-sm">AI Verify Стандарт</h4>
+                                <p class="text-xs text-slate-500 mt-1">IMDA-аас гаргасан дэлхийн анхны AI тестийн хэрэгсэл. TUSS.io-д үүнтэй интеграц хийх эрэлт өндөр.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                    <h3 class="text-xl font-bold mb-4">AI Засаглалын Эрэлт (Таамаглал)</h3>
+                    <div class="chart-container h-48">
+                        <canvas id="marketDemandChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Modules Deep Dive -->
+        <section id="content-modules" class="fade-in hidden space-y-10">
+            <header>
+                <h2 class="text-3xl font-bold text-slate-900">Эрсдэлийн Үнэлгээний <span class="tuss-orange">5 Модуль</span></h2>
+                <p class="text-slate-500 mt-2">TUSS.io-ийн хяналтын цэс дэх функцуудыг Сингапурын стандартаар гүнзгийрүүлсэн нь:</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Module 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-tuss-orange transition-all group">
+                    <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-orange-100 text-tuss-orange rounded flex items-center justify-center text-xs">01</span>
+                        Human Rights Analysis
+                    </h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        AI алгоритм нь хүний эрхийг зөрчихгүй байх, ялангуяа ажилд авах эсвэл зээл олгох үед ялгаварлан гадуурхахгүй байх "Fairness" аудитыг хийнэ.
+                    </p>
+                </div>
+                <!-- Module 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-tuss-orange transition-all">
+                    <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded flex items-center justify-center text-xs">02</span>
+                        Regulatory Quality
+                    </h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Сингапурын PDPA болон MAS (Санхүүгийн бол) зааварчилгаатай танай систем хэрхэн нийцэж буйг чанарын түвшинд хэмжиж, "Compliance Grade" гаргана.
+                    </p>
+                </div>
+                <!-- Module 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-tuss-orange transition-all">
+                    <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded flex items-center justify-center text-xs">03</span>
+                        Doc to Requirement
+                    </h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Компанийн дотоод баримт бичгүүд нь IMDA-ийн "Model AI Framework"-ийн шаардлагуудыг хангаж байгаа эсэхийг AI-аар тулгаж шинжилнэ.
+                    </p>
+                </div>
+                <!-- Module 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-tuss-orange transition-all">
+                    <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded flex items-center justify-center text-xs">04</span>
+                        Impact Analysis
+                    </h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Алдаа гарсан тохиолдолд хэрэглэгчийн итгэлцэл болон хуулийн хариуцлагад хэрхэн нөлөөлөхийг "Pre-mortem" байдлаар урьдчилан загварчилна.
+                    </p>
+                </div>
+                <!-- Module 5 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-tuss-orange transition-all">
+                    <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-slate-100 text-slate-600 rounded flex items-center justify-center text-xs">05</span>
+                        Legislative Drafting
+                    </h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Шинжилгээний үр дүнд тулгуурлан Сингапурын зохицуулагч нарт өгөх "Compliance Report" болон дотоод журмын төслийг автоматаар бэлтгэнэ.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Roadmap -->
+        <section id="content-roadmap" class="fade-in hidden space-y-10">
+            <header>
+                <h2 class="text-3xl font-bold text-slate-900">Сингапурт <span class="tuss-orange">Ажиллах Төлөвлөгөө</span></h2>
+                <p class="text-slate-500 mt-2">TUSS.io платформыг нутагшуулах ба нэвтрүүлэх 3 үе шат.</p>
+            </header>
+
+            <div class="space-y-4">
+                <div class="p-6 rounded-2xl border border-slate-200 step-active">
+                    <h3 class="font-bold text-tuss-orange flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full bg-tuss-orange text-white text-[10px] flex items-center justify-center">1</span>
+                        Бэлтгэл үе (Сарын 1)
+                    </h3>
+                    <ul class="text-sm text-slate-600 mt-3 ml-9 space-y-2 list-disc">
+                        <li>Сингапурын PDPA болон AI Governance Framework-ийг системдээ "Mapping" болгож оруулах.</li>
+                        <li>Орон нутгийн AWS (Singapore) бүс рүү өгөгдлийг шилжүүлэх бэлтгэл.</li>
+                        <li>DPO (Data Protection Officer) томилох.</li>
+                    </ul>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-[10px] flex items-center justify-center">2</span>
+                        Туршилт ба Интеграци (Сарын 2)
+                    </h3>
+                    <ul class="text-sm text-slate-600 mt-3 ml-9 space-y-2 list-disc">
+                        <li>IMDA-ийн **AI Verify Foundation**-тай холбогдож, технологийн хамтрагчаар бүртгүүлэх.</li>
+                        <li>Орон нутгийн 1-2 Финтек компанитай "Pilot" төсөл хэрэгжүүлэх.</li>
+                        <li>Системийн хэлийг англи хэл дээр бүрэн оновчлох.</li>
+                    </ul>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-[10px] flex items-center justify-center">3</span>
+                        Нээлт ба Өргөжилт (Сарын 3+)
+                    </h3>
+                    <ul class="text-sm text-slate-600 mt-3 ml-9 space-y-2 list-disc">
+                        <li>LinkedIn болон Сингапурын "Enterprise SG" платформоор маркетингаа эхлэх.</li>
+                        <li>SaaS Subscription загвараар томоохон Enterprise-уудад санал болгох.</li>
+                        <li>AI Verify сертификат олгох эрх бүхий зөвлөх үйлчилгээ болж өргөжих.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Readiness Checklist -->
+        <section id="content-readiness" class="fade-in hidden space-y-8">
+            <header>
+                <h2 class="text-3xl font-bold text-slate-900">Бүрдүүлсэн байх ёстой <span class="tuss-orange">Шалгуурууд</span></h2>
+                <p class="text-slate-500 mt-2">Сингапурын зах зээлд гарахаас өмнө "Boring but Critical" хэсгүүдийг шалгана уу.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-6">
+                    <h3 class="font-bold text-slate-800 border-b pb-4">Хууль & Дата (Legal)</h3>
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-4 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox w-5 h-5 rounded border-slate-300">
+                            <span class="text-sm text-slate-700">PDPA Compliant Privacy Policy (SG Version)</span>
+                        </label>
+                        <label class="flex items-center gap-4 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox w-5 h-5 rounded border-slate-300">
+                            <span class="text-sm text-slate-700">AWS Singapore Data Residency setup</span>
+                        </label>
+                        <label class="flex items-center gap-4 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox w-5 h-5 rounded border-slate-300">
+                            <span class="text-sm text-slate-700">Terms of Service (Singapore Governing Law)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-6">
+                    <h3 class="font-bold text-slate-800 border-b pb-4">Бизнес & Техник (Business)</h3>
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-4 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox w-5 h-5 rounded border-slate-300">
+                            <span class="text-sm text-slate-700">DPO (Data Protection Officer) томилгоо</span>
+                        </label>
+                        <label class="flex items-center gap-4 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox w-5 h-5 rounded border-slate-300">
+                            <span class="text-sm text-slate-700">AI Verify Framework Integration</span>
+                        </label>
+                        <label class="flex items-center gap-4 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox w-5 h-5 rounded border-slate-300">
+                            <span class="text-sm text-slate-700">Enterprise SG Grant өргөдлийн бэлтгэл</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ROI Calculator -->
+        <section id="content-roi" class="fade-in hidden space-y-10">
+            <div class="bg-slate-900 p-10 rounded-3xl text-white shadow-2xl">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="max-w-md">
+                        <h2 class="text-3xl font-bold mb-4">Value Proposition <span class="text-orange-400">Calculator</span></h2>
+                        <p class="text-slate-400 text-sm mb-6">Сингапурын компаниуд TUSS.io-г ашигласнаар хэдийг хэмнэх вэ?</p>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Шалгах системийн тоо:</label>
+                                <input type="range" id="sys-count" min="1" max="10" value="1" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500" oninput="updateROI()">
+                                <div class="flex justify-between text-[10px] mt-2 text-slate-500">
+                                    <span>1 Систем</span>
+                                    <span>10 Систем</span>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-slate-800 rounded-xl border border-slate-700">
+                                <p class="text-[10px] text-slate-400 uppercase font-bold">Таамагласан хэмнэлт (Жилд):</p>
+                                <p class="text-3xl font-black mt-1">$ <span id="savings-val" class="text-orange-400">28,000</span> SGD</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 w-full bg-slate-800 p-6 rounded-2xl border border-slate-700 h-64">
+                        <canvas id="roiComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 bg-white rounded-2xl border border-slate-100">
+                    <p class="text-xs text-slate-400 font-bold uppercase">Time Saving</p>
+                    <p class="text-2xl font-bold mt-2">85% Хурд</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Гар аудитыг автоматжуулснаар.</p>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-slate-100">
+                    <p class="text-xs text-slate-400 font-bold uppercase">Risk Reduction</p>
+                    <p class="text-2xl font-bold mt-2">100% Assurance</p>
+                    <p class="text-[10px] text-slate-500 mt-1">PDPA торгуулийн эрсдэлийг тэглэнэ.</p>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-slate-100">
+                    <p class="text-xs text-slate-400 font-bold uppercase">Trust Factor</p>
+                    <p class="text-2xl font-bold mt-2">Premium Brand</p>
+                    <p class="text-[10px] text-slate-500 mt-1">"AI Verify Ready" гэсэн шошго.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function showSection(id) {
+            const sections = ['market', 'modules', 'roadmap', 'readiness', 'roi'];
+            sections.forEach(s => {
+                document.getElementById('content-' + s).classList.add('hidden');
+                document.getElementById('nav-' + s).classList.remove('active');
+            });
+            document.getElementById('content-' + id).classList.remove('hidden');
+            document.getElementById('nav-' + id).classList.add('active');
+
+            if (id === 'market') initMarketChart();
+            if (id === 'roi') updateROI();
+        }
+
+        // --- Charts Initialization ---
+        let marketChart = null;
+        let roiChart = null;
+
+        function initMarketChart() {
+            const ctx = document.getElementById('marketDemandChart').getContext('2d');
+            if (marketChart) marketChart.destroy();
+            marketChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2023', '2024', '2025', '2026'],
+                    datasets: [{
+                        label: 'Эрэлт (Governance)',
+                        data: [15, 40, 75, 95],
+                        borderColor: '#f97316',
+                        backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { display: false, beginAtZero: true },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function updateROI() {
+            const count = parseInt(document.getElementById('sys-count').value);
+            const manualCost = count * 35000; // Average audit cost in SG
+            const tussCost = 5000 + (count * 2000); // Platform + setup
+            const savings = manualCost - tussCost;
+
+            document.getElementById('savings-val').innerText = savings.toLocaleString();
+
+            const ctx = document.getElementById('roiComparisonChart').getContext('2d');
+            if (roiChart) roiChart.destroy();
+            roiChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Зардлын харьцуулалт (SGD)'],
+                    datasets: [
+                        {
+                            label: 'Manual Audit',
+                            data: [manualCost],
+                            backgroundColor: '#475569',
+                            borderRadius: 8
+                        },
+                        {
+                            label: 'TUSS.io',
+                            data: [tussCost],
+                            backgroundColor: '#f97316',
+                            borderRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { labels: { color: '#94a3b8', font: { size: 10 } } }
+                    },
+                    scales: {
+                        x: { grid: { color: '#334155' }, ticks: { color: '#64748b' } },
+                        y: { ticks: { color: '#94a3b8' } }
+                    }
+                }
+            });
+        }
+
+        window.onload = () => {
+            initMarketChart();
+        }
+    </script>
+</body>
+</html>
